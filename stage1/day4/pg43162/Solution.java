@@ -1,6 +1,26 @@
 import java.util.*;
 
-// 프로그래머스 문제 페이지의 solution 메서드 틀을 그대로 붙여 넣는다.
-// 제출할 때는 이 파일 내용만 복사한다.
 class Solution {
+    boolean[] visited;
+
+    public int solution(int n, int[][] computers) {
+        visited = new boolean[n];
+        int cnt = 0;
+        for (int i = 0; i < n; i++) {
+            if (!visited[i]) {
+                dfs(i, n, computers);
+                cnt++;
+            }
+        }
+        return cnt;
+    }
+
+    void dfs(int node, int n, int[][] computers) {
+        visited[node] = true;                 // 들어오자마자 방문 표시
+        for (int i = 0; i < n; i++) {
+            if (computers[node][i] == 1 && !visited[i]) {
+                dfs(i, n, computers);
+            }
+        }
+    }
 }
