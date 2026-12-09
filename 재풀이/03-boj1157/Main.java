@@ -6,8 +6,30 @@ public class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder sb = new StringBuilder();
 
-        // 여기에 풀이
+        String str = br.readLine().toLowerCase();
+		int[] ar = new int[26];
+        for(int i = 0; i<str.length();i++){
+        	ar[str.charAt(i) - 'a']++;
+        }
 
-        System.out.print(sb);
+		int max =0;
+        for(int x : ar){
+        	max = Math.max(max, x);
+        }
+
+		int cnt = 0;
+        for(int i = 0; i<ar.length; i++){
+        	if(ar[i] == max){
+        		sb.append((char) (i + 'A'));
+        		cnt++;
+        	}
+        }
+
+		if(cnt > 1){
+			System.out.print('?');
+		}
+		else{
+			System.out.print(sb);
+		}
     }
 }

@@ -2,7 +2,7 @@
 
 - 원래 폴더: stage1/day1/pg12977
 - 링크: https://school.programmers.co.kr/learn/courses/30/lessons/12977
-- 상태: 미풀이
+- 상태: 혼자 성공
 - 풀이 시간:
 - 제한: nums 길이 3~50, 원소 1~1,000 자연수, 중복 없음
 
