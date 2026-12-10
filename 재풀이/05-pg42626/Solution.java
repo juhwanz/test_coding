@@ -1,8 +1,30 @@
 import java.util.*;
 
-// 제출할 때는 이 파일 내용만 복사한다.
 class Solution {
-    public int solution(int[] scoville, int K) {
-        return 0;
-    }
+	public int solution(int[] scoville, int K){
+		PriorityQueue<Long> min = new PriorityQueue<>();
+
+		for(int s : scoville){
+			min.offer((long) s);
+		}
+
+		int cnt = 0;
+		
+		while(true){
+			if(min.peek() < K){
+				min.offer(min.poll() + (min.poll() * 2));
+				cnt++;
+			}
+
+			else if(min.peek() >= K){
+				break;
+			}
+
+			if(min.size() < 2 && min.peek() < K){
+				return -1;
+			}	
+		}
+
+		return cnt;
+	}
 }

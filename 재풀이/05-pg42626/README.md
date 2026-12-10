@@ -2,8 +2,8 @@
 
 - 원래 폴더: stage1/day3/pg42626
 - 링크: https://school.programmers.co.kr/learn/courses/30/lessons/42626
-- 상태: 미풀이
-- 풀이 시간:
+- 상태: 혼자 성공
+- 풀이 시간: 5분
 - 제한: 시간 제한 표기 없음, scoville 길이 2~1,000,000, 원소 0~1,000,000, K 0~1,000,000,000
 
 ## 풀이 메모
