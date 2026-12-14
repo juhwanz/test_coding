@@ -43,6 +43,37 @@ int[] freq = new int[26];
 for (char c : s.toCharArray()) freq[c - 'a']++;
 ```
 
+## TreeMap · TreeSet — 정렬된 상태를 유지하는 해시 대신
+
+넣기·빼기·찾기가 O(log N)이지만 **키가 항상 정렬**되어 있어서 "x 이하 중 가장 큰 것"을 바로 찾는다.
+
+```java
+TreeSet<Integer> set = new TreeSet<>();
+set.floor(x);      // x 이하 중 가장 큰 값 (없으면 null)
+set.ceiling(x);    // x 이상 중 가장 작은 값
+set.lower(x);      // x 미만 중 가장 큰 값
+set.higher(x);     // x 초과 중 가장 작은 값
+set.first(); set.last(); set.pollFirst(); set.pollLast();
+
+// 중복이 있는 정렬 집합 = TreeMap<값, 개수> (이중우선순위큐)
+TreeMap<Integer, Integer> tm = new TreeMap<>();
+tm.merge(x, 1, Integer::sum);                       // 넣기
+if (tm.merge(x, -1, Integer::sum) == 0) tm.remove(x); // 하나 빼기
+tm.firstKey(); tm.lastKey();                        // 최솟값 · 최댓값 (비면 예외 → isEmpty 먼저)
+tm.floorKey(x); tm.ceilingKey(x);
+tm.headMap(x);  tm.tailMap(x, true);                // x 미만 · x 이상 부분 (보기만, O(log N))
+```
+
+| 필요한 것 | 쓸 것 |
+| --- | --- |
+| 최솟값만 계속 꺼내기 | `PriorityQueue` (더 빠름) |
+| 최솟값과 최댓값을 둘 다 꺼내기 | `TreeMap<값, 개수>` |
+| "x와 가장 가까운 값", "x 이후 첫 빈자리" | `TreeSet.floor` · `ceiling` |
+| 키 순서대로 출력 | `TreeMap` |
+
+- `floor` 등은 없으면 **null** → `int`에 바로 넣으면 NullPointerException
+- 연습: [boj 7662 이중 우선순위 큐](https://www.acmicpc.net/problem/7662) · [pg 42628 이중우선순위큐](https://school.programmers.co.kr/learn/courses/30/lessons/42628)
+
 ## 함정
 
 - `map.get(없는 키)`는 `null` → `int`에 바로 넣으면 NullPointerException. `getOrDefault`
@@ -62,5 +93,5 @@ for (char c : s.toCharArray()) freq[c - 'a']++;
 
 ## 참고
 
-- [HashMap](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html) · [Map (merge, computeIfAbsent)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html) · [TreeMap](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html)
+- [HashMap](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html) · [TreeSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeSet.html) · [NavigableMap (floorKey 등)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/NavigableMap.html) · [Map (merge, computeIfAbsent)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html) · [TreeMap](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html)
 - [USACO Guide — Sets & Maps](https://usaco.guide/bronze/intro-sets)

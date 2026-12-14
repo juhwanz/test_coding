@@ -51,6 +51,34 @@ static long modPow(long b, long e, long m) {
 }
 ```
 
+## 조합 nCr (나머지로)
+
+| 조건 | 방법 | 복잡도 |
+| --- | --- | --- |
+| n ≤ 1,000 정도 | 파스칼 삼각형 `C[n][r] = C[n-1][r-1] + C[n-1][r]` | O(n²) |
+| n ≤ 100만, MOD가 소수 | 팩토리얼 + 페르마 역원 `a⁻¹ = a^(MOD-2)` | O(n) 준비, O(1) 질문 |
+| n ≤ 30, 나머지 없음 | `long`으로 곱하고 나누기를 번갈아 | O(r) |
+
+```java
+// 파스칼
+long[][] C = new long[N + 1][N + 1];
+for (int i = 0; i <= N; i++) {
+    C[i][0] = 1;
+    for (int j = 1; j <= i; j++) C[i][j] = (C[i - 1][j - 1] + C[i - 1][j]) % MOD;
+}
+
+// 팩토리얼 + 역원 (MOD = 1_000_000_007은 소수)
+long[] fact = new long[N + 1], inv = new long[N + 1];
+fact[0] = 1;
+for (int i = 1; i <= N; i++) fact[i] = fact[i - 1] * i % MOD;
+inv[N] = modPow(fact[N], MOD - 2, MOD);
+for (int i = N; i > 0; i--) inv[i - 1] = inv[i] * i % MOD;
+// nCr = fact[n] * inv[r] % MOD * inv[n - r] % MOD   (곱할 때마다 % MOD)
+```
+
+- 나머지 없이 작은 n: `long r = 1; for (int i = 1; i <= k; i++) r = r * (n - k + i) / i;` (항상 나눠떨어진다)
+- 연습: [boj 11401 이항 계수 3](https://www.acmicpc.net/problem/11401)
+
 ## 알아 둘 것
 
 - 나머지 연산: `(a + b) % m = ((a % m) + (b % m)) % m`, 곱하기도 같다. 빼기는 `+ m` 해서 음수 방지
@@ -77,5 +105,6 @@ static long modPow(long b, long e, long m) {
 
 ## 참고
 
+- [cp-algorithms — Binomial coefficients](https://cp-algorithms.com/combinatorics/binomial-coefficients.html) · [Modular inverse](https://cp-algorithms.com/algebra/module-inverse.html)
 - [cp-algorithms — Sieve of Eratosthenes](https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html) · [Euclidean algorithm](https://cp-algorithms.com/algebra/euclid-algorithm.html) · [Binary exponentiation](https://cp-algorithms.com/algebra/binary-exp.html)
 - [Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html) (`Math.floorMod`, `Math.addExact`로 넘침 확인 가능)

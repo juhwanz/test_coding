@@ -11,7 +11,7 @@
 | [00 시간복잡도](notes/00-complexity.md) | [01 Java 기본기](notes/01-java-basics.md) | [02 정렬](notes/02-sort.md) | [03 해시](notes/03-hash.md) |
 | [04 스택·큐·덱](notes/04-stack-queue.md) | [05 힙](notes/05-heap.md) | [06 완전탐색·백트래킹](notes/06-brute-force.md) | [07 DFS·BFS](notes/07-dfs-bfs.md) |
 | [08 그리디](notes/08-greedy.md) | [09 이분 탐색](notes/09-binary-search.md) | [10 누적합·투 포인터](notes/10-prefix-window.md) | [11 DP](notes/11-dp.md) |
-| [12 수학](notes/12-math.md) | [13 최단 경로](notes/13-shortest-path.md) | [14 유니온 파인드·위상 정렬](notes/14-union-find-topo.md) | [15 트리·펜윅](notes/15-tree.md) |
+| [12 수학](notes/12-math.md) | [13 최단 경로](notes/13-shortest-path.md) | [14 유니온 파인드·위상 정렬](notes/14-union-find-topo.md) | [15 트리·펜윅·세그먼트](notes/15-tree.md) |
 | [16 구현·시뮬레이션](notes/16-implementation.md) | [17 SQL](notes/17-sql.md) | [18 비트마스크](notes/18-bitmask.md) | [19 트라이·문자열](notes/19-trie-string.md) |
 | [20 문자열 파싱](notes/20-string-parsing.md) | [21 시험 운영·체크리스트](notes/21-exam-strategy.md) | [오답노트](오답노트.md) | |
 

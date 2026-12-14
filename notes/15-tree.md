@@ -1,4 +1,4 @@
-# 15 트리 · 펜윅 트리
+# 15 트리 · 펜윅 트리 · 세그먼트 트리
 
 [← 목차](README.md) · 교재 [2단계](https://app.notion.com/p/4236a9dfffa481ea8bfceed193b935e5) 15-B · [3단계](https://app.notion.com/p/4236a9dfffa481a08827f029a4471207) 08 · 연습 `./drill tree-order` · `fenwick`
 
@@ -68,6 +68,42 @@ static long sum(int i) {                   // a[1] + ... + a[i]
 
 값이 안 바뀌면 그냥 [누적합](10-prefix-window.md)이 낫다.
 
+## 템플릿 — 세그먼트 트리 (구간 최솟값, 점 갱신)
+
+펜윅은 합에 강하고, **최솟값·최댓값**이나 더 복잡한 구간 계산은 세그먼트 트리. 갱신·질문 O(log N).
+
+```java
+static int[] seg;                           // 크기 4 * n, 노드 1이 루트, 자식은 2k · 2k+1
+
+static void build(int[] a, int node, int l, int r) {
+    if (l == r) { seg[node] = a[l]; return; }
+    int m = (l + r) / 2;
+    build(a, node * 2, l, m);
+    build(a, node * 2 + 1, m + 1, r);
+    seg[node] = Math.min(seg[node * 2], seg[node * 2 + 1]);
+}
+
+static void update(int node, int l, int r, int idx, int val) {   // a[idx] = val
+    if (l == r) { seg[node] = val; return; }
+    int m = (l + r) / 2;
+    if (idx <= m) update(node * 2, l, m, idx, val);
+    else update(node * 2 + 1, m + 1, r, idx, val);
+    seg[node] = Math.min(seg[node * 2], seg[node * 2 + 1]);
+}
+
+static int query(int node, int l, int r, int ql, int qr) {      // min(a[ql..qr])
+    if (qr < l || r < ql) return Integer.MAX_VALUE;              // 겹치지 않음 → 영향 없는 값
+    if (ql <= l && r <= qr) return seg[node];                    // 완전히 포함
+    int m = (l + r) / 2;
+    return Math.min(query(node * 2, l, m, ql, qr), query(node * 2 + 1, m + 1, r, ql, qr));
+}
+// 사용: seg = new int[4 * n]; build(a, 1, 0, n - 1); query(1, 0, n - 1, ql, qr);
+```
+
+- 합으로 바꾸려면 `Math.min` → `+`, 영향 없는 값 `MAX_VALUE` → `0`
+- 구간 전체에 +v 같은 **구간 갱신**이 많으면 lazy propagation (cp-algorithms 참고). 일반 코테에서는 드물다
+- 연습: [boj 2357 최솟값과 최댓값](https://www.acmicpc.net/problem/2357)
+
 ## 함정
 
 - 트리 입력이 "부모 자식"이 아니라 그냥 간선이면 **양방향**으로 넣고 루트에서 탐색
@@ -83,5 +119,6 @@ static long sum(int i) {                   // a[1] + ... + a[i]
 
 ## 참고
 
-- [cp-algorithms — Fenwick Tree](https://cp-algorithms.com/data_structures/fenwick.html)
+- [cp-algorithms — Fenwick Tree](https://cp-algorithms.com/data_structures/fenwick.html) · [Segment Tree](https://cp-algorithms.com/data_structures/segment_tree.html)
+- [USACO Guide — Point Update Range Sum](https://usaco.guide/gold/PURS)
 - [USACO Guide — Intro to Tree Algorithms](https://usaco.guide/silver/intro-tree)

@@ -42,6 +42,21 @@ Arrays.sort(strs, (s, t) -> (t + s).compareTo(s + t));
 - `int[]` 내림차순이 필요하면: 오름차순 정렬 후 뒤에서부터 읽는다
 - 범위가 작은 정수(예: −100만 ~ 100만)는 **계수 정렬**(개수 배열)로 O(N + 범위)
 
+## 좌표 압축
+
+값의 범위는 크지만(−10억 ~ 10억) 서로 다른 값은 적을 때(≤ 100만), 값을 **크기 순위 0, 1, 2, …**로 바꾼다. 배열 인덱스·펜윅 트리에 넣으려고 쓴다.
+
+```java
+int[] sorted = Arrays.stream(a).distinct().sorted().toArray();   // 중복 제거 + 정렬
+int[] comp = new int[a.length];
+for (int i = 0; i < a.length; i++)
+    comp[i] = Arrays.binarySearch(sorted, a[i]);                  // 순위 (0부터)
+// 예) a = {1000000000, -5, 7, -5} → comp = {2, 0, 1, 0}
+```
+
+- 해시 버전: 정렬한 뒤 `map.putIfAbsent(v, map.size())`
+- 연습: [boj 18870 좌표 압축](https://www.acmicpc.net/problem/18870)
+
 ## 함정
 
 - `(x, y) -> x - y`는 `Integer.MIN_VALUE` 근처에서 넘쳐 순서가 뒤집힌다
