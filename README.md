@@ -2,6 +2,18 @@
 
 노션 교재(1·2·3단계)를 따라 백준·프로그래머스 문제를 푸는 폴더.
 
+## 개념 정리 (요약 참고서)
+
+유형별로 한눈에 보는 개념 · 템플릿 · 함정 · 내가 틀린 곳 · 공식 문서 링크. **[→ 목차 열기](notes/README.md)**
+
+| | | | |
+| --- | --- | --- | --- |
+| [00 시간복잡도](notes/00-complexity.md) | [01 Java 기본기](notes/01-java-basics.md) | [02 정렬](notes/02-sort.md) | [03 해시](notes/03-hash.md) |
+| [04 스택·큐·덱](notes/04-stack-queue.md) | [05 힙](notes/05-heap.md) | [06 완전탐색·백트래킹](notes/06-brute-force.md) | [07 DFS·BFS](notes/07-dfs-bfs.md) |
+| [08 그리디](notes/08-greedy.md) | [09 이분 탐색](notes/09-binary-search.md) | [10 누적합·투 포인터](notes/10-prefix-window.md) | [11 DP](notes/11-dp.md) |
+| [12 수학](notes/12-math.md) | [13 최단 경로](notes/13-shortest-path.md) | [14 유니온 파인드·위상 정렬](notes/14-union-find-topo.md) | [15 트리·펜윅](notes/15-tree.md) |
+| [16 구현·시뮬레이션](notes/16-implementation.md) | [17 SQL](notes/17-sql.md) | [오답노트](오답노트.md) | |
+
 ## 쓰는 법
 
 ```bash
@@ -45,6 +57,7 @@ drills-src/      직접 구현 연습의 빈 틀과 채점 테스트 (정본, �
 drills/          내 구현
 stage1/ stage2/ stage3/   문제 폴더
 mock/            모의 코테 기록
+notes/           개념 정리 (유형별 요약 · 템플릿)
 오답노트.md
 AGENTS.md        AI(Claude·Codex) 공통 규칙
 ```
