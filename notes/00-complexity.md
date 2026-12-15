@@ -43,6 +43,7 @@
 
 - [boj 1157](../stage1/day1/boj1157/): `toLowerCase()`를 반복문 안에서 호출 → O(N²)
 - [boj 24262](../stage1/day1/boj24262/): 반복문이 없으면 수행 횟수 1, 차수 0
+- [boj 24265](../stage2/A/u01/boj24265/): 이중 for문을 그대로 돌림 → 1,250억 번. 횟수는 n(n-1)/2로 계산, long 필요
 - [boj 1927](../stage1/day3/boj1927/) · [pg 42626](../stage1/day3/pg42626/): 힙을 N번 쓰면 O(N)이 아니라 **O(N log N)**
 
 ## 연습 문제
