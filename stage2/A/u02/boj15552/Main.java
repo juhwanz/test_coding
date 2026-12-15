@@ -6,7 +6,13 @@ public class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder sb = new StringBuilder();
 
-        // 여기에 풀이
+        int N = Integer.parseInt(br.readLine());
+		StringTokenizer st;
+        for(int i = 0; i<N; i++){
+        	st = new StringTokenizer(br.readLine());
+        	sb.append(Integer.parseInt(st.nextToken()) + Integer.parseInt(st.nextToken()));
+        	sb.append("\n");
+        }
 
         System.out.print(sb);
     }
